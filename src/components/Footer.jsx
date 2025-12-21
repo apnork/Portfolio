@@ -62,7 +62,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://linkedin.com/in/sudhanshu-singh"
+                  href="https://linkedin.com/in/sudhanshusingh1102"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-primary transition-colors duration-200 flex items-center gap-2"
@@ -79,7 +79,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-          <p>&copy; {currentYear} Data Engineer Portfolio. All rights reserved.</p>
+          <p>&copy; {currentYear} Sudhanshu Singh. All rights reserved.</p>
         </div>
       </div>
     </footer>
