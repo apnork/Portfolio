@@ -1,28 +1,34 @@
-import BlogCard from '../components/BlogCard';
+import { Link } from 'react-router-dom';
 import { blogs } from '../data/blogs';
+import PageShell from '../components/PageShell';
 
-/**
- * Blogs page component
- * Displays list of blog posts
- */
-const Blogs = () => {
-  return (
-    <div className="section-padding">
-      <div className="container-custom">
-        <h1 className="text-4xl font-bold text-textPrimary mb-4 text-center">Blogs</h1>
-        <p className="text-lg text-textSecondary mb-12 text-center max-w-3xl mx-auto">
-          Technical articles and insights on data engineering, cloud platforms, and best practices.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {blogs.map((blog) => (
-            <BlogCard key={blog.id} blog={blog} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
+/** /blogs — kept as a route. Shows published notes only; with none, says so and points to real material. */
+const Blogs = () => (
+  <PageShell
+    title="Notes"
+    label="Notes"
+    heading="Technical notes"
+    intro={blogs.length ? 'Write-ups on migrations, modelling and platform work.' : 'Nothing is published here yet.'}
+  >
+    {blogs.length > 0 ? (
+      <ul className="border-b border-line">
+        {blogs.map((post) => (
+          <li key={post.id} className="border-t border-line py-6">
+            <h2 className="text-h3">
+              <Link to={`/blogs/${post.id}`} className="link-plain">{post.title}</Link>
+            </h2>
+            <p className="mt-2 max-w-prose text-muted">{post.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p className="max-w-prose">
+        Technical write-ups will appear here once they are written and reviewed. Until then, the{' '}
+        <Link to="/projects">project case studies</Link> describe the work in detail, or you can{' '}
+        <Link to="/contact">get in touch</Link>.
+      </p>
+    )}
+  </PageShell>
+);
 
 export default Blogs;
-

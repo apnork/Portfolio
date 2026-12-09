@@ -1,24 +1,16 @@
-import ContactForm from '../components/ContactForm';
+import PageShell from '../components/PageShell';
+import ContactLinks from '../components/ContactLinks';
 
-/**
- * Contact page component
- * Displays contact form and booking information
- */
-const Contact = () => {
-  return (
-    <div className="section-padding">
-      <div className="container-custom">
-        <h1 className="text-4xl font-bold text-textPrimary mb-4 text-center">Contact</h1>
-        <p className="text-lg text-textSecondary mb-12 text-center max-w-3xl mx-auto">
-          Get in touch to discuss career opportunities, architecture reviews, or consulting
-          engagements. I'm available for 30-minute and 60-minute calls.
-        </p>
-
-        <ContactForm />
-      </div>
-    </div>
-  );
-};
+/** /contact — kept as a route; direct links replace the old non-functional form. */
+const Contact = () => (
+  <PageShell
+    title="Contact"
+    label="Contact"
+    heading="Have a data platform problem to solve?"
+    intro="Open to conversations about data engineering, platform modernisation, and GenAI-enabled data systems. Email is the quickest way to reach me."
+  >
+    <ContactLinks className="max-w-2xl border-t border-line pt-8" />
+  </PageShell>
+);
 
 export default Contact;
-

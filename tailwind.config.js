@@ -1,32 +1,43 @@
 /** @type {import('tailwindcss').Config} */
+// Colours are CSS variables defined once in src/index.css (:root); Tailwind only references them.
+const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        // Enterprise Blue Color System
-        primary: '#2563EB',        // blue-600
-        primaryHover: '#1D4ED8',   // blue-700
-        bgPage: '#F8FAFC',         // slate-50
-        bgCard: '#FFFFFF',
-        bgSoft: '#EFF6FF',         // blue-50
-        textPrimary: '#0F172A',    // slate-900
-        textSecondary: '#475569',  // slate-600
-        borderSubtle: '#E2E8F0',   // slate-200
-        footerBg: '#0F172A',      // slate-900
+        paper: token('paper'),
+        surface: token('surface'),
+        tint: token('tint'),
+        ink: token('ink'),
+        muted: token('muted'),
+        line: token('line'),
+        accent: token('accent'),
+        accentHover: token('accent-hover'),
+        brass: token('brass'),
+        footerBg: token('footer-bg'),
+        footerFg: token('footer-fg'),
       },
-      transitionDuration: {
-        '200': '200ms',
-        '300': '300ms',
+      fontFamily: {
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'ui-serif', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
-      transitionTimingFunction: {
-        'ease-out': 'cubic-bezier(0, 0, 0.2, 1)',
+      fontSize: {
+        display: ['clamp(2.4rem, 1.5rem + 3vw, 3.9rem)', { lineHeight: '1.02', letterSpacing: '-0.01em' }],
+        h2: ['clamp(2.1rem, 1.6rem + 1.9vw, 3.1rem)', { lineHeight: '1.08', letterSpacing: '-0.005em' }],
+        h3: ['clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem)', { lineHeight: '1.15', letterSpacing: '0' }],
+        lead: ['clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)', { lineHeight: '1.6' }],
+      },
+      borderRadius: {
+        sm: 'var(--radius-small)',
+      },
+      maxWidth: {
+        content: 'var(--content-width)',
+        prose: '68ch',
       },
     },
   },
   plugins: [],
-}
-
+};

@@ -1,29 +1,20 @@
-import CertificationCard from '../components/CertificationCard';
-import { certifications } from '../data/certifications';
+import PageShell from '../components/PageShell';
+import CredentialList from '../components/CredentialList';
+import AwardList from '../components/AwardList';
 
-/**
- * Certifications page component
- * Displays professional certifications and credentials
- */
-const Certifications = () => {
-  return (
-    <div className="section-padding">
-      <div className="container-custom">
-        <h1 className="text-4xl font-bold text-textPrimary mb-4 text-center">Certifications</h1>
-        <p className="text-lg text-textSecondary mb-12 text-center max-w-3xl mx-auto">
-          Professional certifications demonstrating expertise in cloud data platforms and
-          analytics engineering.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((certification) => (
-            <CertificationCard key={certification.id} certification={certification} />
-          ))}
-        </div>
-      </div>
+const Certifications = () => (
+  <PageShell title="Certifications and awards" label="Credentials" intro="Vendor certifications across Snowflake, Airflow and Dataiku, and awards from Kipi.ai.">
+    <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
+      <section aria-labelledby="certs-heading">
+        <h2 id="certs-heading" className="mb-4 text-h3">Certifications</h2>
+        <CredentialList />
+      </section>
+      <section aria-labelledby="awards-heading">
+        <h2 id="awards-heading" className="mb-4 text-h3">Awards</h2>
+        <AwardList />
+      </section>
     </div>
-  );
-};
+  </PageShell>
+);
 
 export default Certifications;
-
