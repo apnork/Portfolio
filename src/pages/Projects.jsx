@@ -1,29 +1,23 @@
-import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projects';
+import PageShell from '../components/PageShell';
+import ProjectCard from '../components/ProjectCard';
 
-/**
- * Projects page component
- * Displays portfolio projects with detailed information
- */
-const Projects = () => {
-  return (
-    <div className="section-padding">
-      <div className="container-custom">
-        <h1 className="text-4xl font-bold text-textPrimary mb-4 text-center">Projects</h1>
-        <p className="text-lg text-textSecondary mb-12 text-center max-w-3xl mx-auto">
-          A selection of projects showcasing expertise in data migration, modern ELT pipelines,
-          and cloud data platform optimization.
-        </p>
-
-        <div className="space-y-8">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
+/** /projects — every case study as an outcome card (kept from the previous site). */
+const Projects = () => (
+  <PageShell
+    title="Projects"
+    label="Selected work"
+    heading="Projects and case studies"
+    intro="Migrations, analytics platforms and internal tools, each with the problem, the architecture and my part in it."
+  >
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <li key={project.slug} className="flex">
+          <ProjectCard project={project} headingLevel="h2" />
+        </li>
+      ))}
+    </ul>
+  </PageShell>
+);
 
 export default Projects;
-

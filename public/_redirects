@@ -1,0 +1,6 @@
+# Every real route is prerendered to its own HTML file; unknown paths get dist/404.html with a real 404 status.
+# Old note URLs from the previous site now resolve to the notes index.
+/blogs/*    /blogs    301
+# The resume was renamed; keep links from earlier applications working (literal and percent-encoded '+').
+/assets/Sudhanshu_Singh-Data_Engineer-5+Years-Resume.pdf      /assets/Sudhanshu-Singh-Senior-Data-Eng-Resume.pdf    301
+/assets/Sudhanshu_Singh-Data_Engineer-5%2BYears-Resume.pdf    /assets/Sudhanshu-Singh-Senior-Data-Eng-Resume.pdf    301

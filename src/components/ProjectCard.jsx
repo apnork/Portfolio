@@ -1,60 +1,38 @@
+import { Link } from 'react-router-dom';
+import PathChips from './PathChips';
+
 /**
- * Reusable project card component
- * Displays project details including problem, tech stack, architecture, and impact
+ * Outcome-first project card: result, title, one-line tagline, data path, then the call to action.
+ * (No tech list here: the data-path chips already name the tools; the case study carries the full list.)
+ * The result uses the sans face: the display serif has old-style numerals, which made "10x" read like "1ox".
+ * The whole card is one link (the title link is stretched over it), so it is a single tab stop with a focus ring
+ * around the card (see .project-card in index.css).
  */
-const ProjectCard = ({ project }) => {
-  return (
-    <div className="card-base overflow-hidden">
-      <div className="p-6">
-        {/* Header */}
-        <div className="flex justify-between items-start mb-4">
-          <h3 className="text-xl font-semibold text-textPrimary">{project.title}</h3>
-          <span className="text-sm text-textSecondary/70">{project.year}</span>
-        </div>
-
-        {/* Problem Statement */}
-        <div className="mb-4">
-          <h4 className="text-sm font-semibold text-textPrimary mb-2">Problem</h4>
-          <p className="text-sm text-textSecondary leading-relaxed">{project.problem}</p>
-        </div>
-
-        {/* Tech Stack */}
-        <div className="mb-4">
-          <h4 className="text-sm font-semibold text-textPrimary mb-2">Tech Stack</h4>
-          <div className="flex flex-wrap gap-2">
-            {project.techStack.map((tech, index) => (
-              <span
-                key={index}
-                className="text-xs font-medium text-primary bg-bgSoft px-3 py-1 rounded-full"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Architecture */}
-        <div className="mb-4">
-          <h4 className="text-sm font-semibold text-textPrimary mb-2">Architecture</h4>
-          <p className="text-sm text-textSecondary leading-relaxed">{project.architecture}</p>
-        </div>
-
-        {/* Impact Metrics */}
-        <div>
-          <h4 className="text-sm font-semibold text-textPrimary mb-2">Impact</h4>
-          <ul className="space-y-1">
-            {project.impact.map((metric, index) => (
-              <li key={index} className="text-sm text-textSecondary flex items-start">
-                <span className="text-primary mr-2">•</span>
-                <span>{metric}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+const ProjectCard = ({ project, headingLevel: Heading = 'h3' }) => (
+  <article className="project-card group relative flex h-full w-full flex-col gap-4 rounded-sm border border-line bg-surface p-6 transition-colors duration-150 hover:border-accent">
+    <div>
+      <p className="font-sans text-4xl font-semibold leading-none tabular-nums text-ink">{project.result.value}</p>
+      <p className="mt-1.5 text-sm text-muted">{project.result.label}</p>
     </div>
-  );
-};
+
+    <div>
+      <p className="font-mono text-xs uppercase tracking-wider text-muted">
+        {project.kind} · {project.period}
+      </p>
+      <Heading className="mt-2 text-h3 group-hover:text-accent">
+        <Link to={`/projects/${project.slug}`} className="link-plain after:absolute after:inset-0">
+          {project.shortTitle}
+          <span className="sr-only"> — case study</span>
+        </Link>
+      </Heading>
+      <p className="mt-2 text-muted">{project.tagline}</p>
+    </div>
+
+    {project.diagram && <PathChips diagram={project.diagram} />}
+    <p aria-hidden="true" className="mt-auto text-sm font-medium text-accent">
+      Read case study →
+    </p>
+  </article>
+);
 
 export default ProjectCard;
-
